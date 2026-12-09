@@ -7,6 +7,7 @@ in
   flake.modules.nixos.base = {
     imports = [
       nixos.locale
+      nixos.networking
       nixos.nix
     ];
   };
