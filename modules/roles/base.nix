@@ -12,6 +12,7 @@ in
       nixos.networking
       nixos.nix
       nixos.secrets
+      nixos.swap
       nixos.users
 
       nixos.iaco
