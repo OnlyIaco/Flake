@@ -10,6 +10,7 @@ in
       nixos.locale
       nixos.networking
       nixos.nix
+      nixos.secrets
       nixos.users
 
       nixos.iaco
