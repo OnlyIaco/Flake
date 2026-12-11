@@ -10,6 +10,9 @@ in
       nixos.locale
       nixos.networking
       nixos.nix
+      nixos.users
+
+      nixos.iaco
     ];
   };
 }
