@@ -27,8 +27,11 @@
             content = {
               type = "luks";
               name = "cryptroot";
-              # The passphrase is asked interactively at install time and kept as a fallback;
-              # the TPM and a recovery key are enrolled after install with systemd-cryptenroll.
+              # Passphrase read at format time only (never ends up on the installed system):
+              # copied there by the install script, or written by hand for a manual install.
+              # It stays as a fallback; the recovery key (install) and the TPM (after Secure Boot)
+              # are enrolled with systemd-cryptenroll.
+              passwordFile = "/tmp/secret.key";
               settings = {
                 # TRIM on SSDs (reveals which blocks are in use, not their content).
                 allowDiscards = true;
