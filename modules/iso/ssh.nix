@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.iso = {
+  flake.modules.nixos.installer = {
     # sshd already runs on the installer: only allow key login, with iaco's key.
     services.openssh = {
       settings = {

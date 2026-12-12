@@ -89,8 +89,8 @@ else
   gum confirm "Boot the NixOS installer on it with kexec? The running system will stop." ||
     die "Aborted."
 
-  # nixos-anywhere needs a flake even for the kexec phase alone: .#iso is not built here.
-  nixos-anywhere --flake ".#iso" --target-host "$ssh_target" --phases kexec "${na_ssh_opts[@]}"
+  # nixos-anywhere needs a flake even for the kexec phase alone: .#iso-minimal is not built here.
+  nixos-anywhere --flake ".#iso-minimal" --target-host "$ssh_target" --phases kexec "${na_ssh_opts[@]}"
 
   ssh_target="root@$ip"
   is_installer || die "The target did not come back as a NixOS installer after kexec."
@@ -155,7 +155,7 @@ new_host() {
   # Questions first: nothing is written until all answers are in.
   name=$(gum input --header "New host name (lowercase letters, digits, dashes)" --placeholder "desktop")
   [[ $name =~ ^[a-z][a-z0-9-]*$ ]] || die "Invalid host name: '$name'."
-  if [[ $name == iso || -e modules/hosts/$name || -e secrets/$name.yaml ]] || grep -q "&$name " .sops.yaml; then
+  if [[ $name == iso || $name == iso-* || -e modules/hosts/$name || -e secrets/$name.yaml ]] || grep -q "&$name " .sops.yaml; then
     die "Host '$name' already exists."
   fi
 
@@ -267,7 +267,7 @@ EOF
 
 mapfile -t hosts < <(
   nix eval --raw ".#nixosConfigurations" \
-    --apply 'c: builtins.concatStringsSep "\n" (builtins.filter (n: n != "iso") (builtins.attrNames c))'
+    --apply 'c: builtins.concatStringsSep "\n" (builtins.filter (n: builtins.substring 0 4 n != "iso-") (builtins.attrNames c))'
 )
 
 host=$(gum choose --header "Host to install" "${hosts[@]}" "$new_host_label")
