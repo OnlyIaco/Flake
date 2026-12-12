@@ -279,4 +279,91 @@ info "Host: $host"
 
 # ─── 3. Install ───────────────────────────────────────────────────────────────
 
-warn "Installation steps are not implemented yet: nothing was changed on $ip."
+key_file=$HOME/.config/sops/age/hosts/$host.txt
+recovery_file=secrets/$host.recovery.yaml
+[[ -f $key_file ]] || die "Missing the age key of $host: $key_file"
+
+disk=$(nix eval --raw ".#nixosConfigurations.$host.config.disko.devices.disk.main.device")
+luks_device=$(nix eval --raw ".#nixosConfigurations.$host.config.boot.initrd.luks.devices.cryptroot.device")
+target_ssh test -b "$disk" || die "Disk $disk of $host does not exist on the target."
+disk_info=$(target_ssh lsblk -dno SIZE,MODEL "$disk" | xargs)
+
+if [[ -f $recovery_file ]]; then
+  warn "$recovery_file already exists: reinstalling replaces it (the old key stops working with the old disk)."
+  gum confirm "Continue and replace it?" || die "Aborted."
+fi
+
+# Last question: after the confirmation everything runs unattended.
+passphrase=$(gum input --password --header "LUKS passphrase for $host (fallback unlock, keep it safe)")
+passphrase2=$(gum input --password --header "Repeat the LUKS passphrase")
+[[ -n $passphrase && $passphrase == "$passphrase2" ]] || die "Passphrases are empty or do not match."
+unset passphrase2
+
+title "Summary"
+gum style --padding "0 2" \
+  "Target   $ip" \
+  "Host     $host" \
+  "Disk     $disk ($disk_info)" \
+  "" \
+  "$(gum style --foreground 196 --bold "Everything on $disk will be erased.")"
+confirmation=$(gum input --header "Type the host name ($host) to install it" --placeholder "$host")
+[[ $confirmation == "$host" ]] || die "Not confirmed: nothing was changed on $ip."
+
+# Files for nixos-anywhere. --extra-files is copied with tar *including directory modes*:
+# the directories below become /, /var and /var/lib on the new system, so they must be 755.
+(umask 077 && printf '%s' "$passphrase" >"$tmp/luks.key")
+unset passphrase
+extra=$tmp/extra
+mkdir -p "$extra/var/lib/sops-nix"
+chmod 755 "$extra" "$extra/var" "$extra/var/lib" "$extra/var/lib/sops-nix"
+install -m 600 "$key_file" "$extra/var/lib/sops-nix/key.txt"
+
+info "Installing $host on $ip…"
+nixos-anywhere \
+  --flake ".#$host" \
+  --target-host "root@$ip" \
+  --phases disko,install \
+  --disk-encryption-keys /tmp/secret.key "$tmp/luks.key" \
+  --extra-files "$extra" \
+  "${na_ssh_opts[@]}"
+
+# Recovery key: enrolled now (it needs neither the TPM nor Secure Boot), unlocking with the passphrase.
+# It goes from the target straight into sops (master only): it never touches the disk in plain text.
+ssh_target="root@$ip"
+recovery_key=$(target_ssh systemd-cryptenroll --recovery-key --unlock-key-file=/tmp/secret.key "$luks_device" 2>/dev/null) ||
+  die "Could not enroll the recovery key: the system is installed, enroll it later with systemd-cryptenroll."
+[[ $recovery_key =~ ^([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}$ ]] ||
+  die "Unexpected recovery key format: the system is installed, check the LUKS slots before rebooting."
+
+# The recovery key goes from stdin to the encrypted file; --filename-override only picks the .sops.yaml rule.
+# shellcheck disable=SC2094
+printf 'luks-recovery-key: %s\n' "$recovery_key" |
+  sops encrypt --filename-override "$recovery_file" --input-type yaml --output-type yaml /dev/stdin \
+    >"$recovery_file"
+git add --intent-to-add "$recovery_file"
+
+gum style --border double --border-foreground 212 --padding "1 2" \
+  "Recovery key of $host (also saved encrypted in $recovery_file):" \
+  "" \
+  "$(gum style --bold "$recovery_key")" \
+  "" \
+  "Copy it to your password manager too."
+unset recovery_key
+gum confirm --affirmative "Saved, reboot" --negative "Saved, don't reboot" "Reboot $host now?" && reboot=1 || reboot=0
+
+target_ssh rm -f /tmp/secret.key
+if ((reboot)); then
+  # The connection drops while rebooting: that is expected.
+  target_ssh 'umount -R /mnt 2>/dev/null; systemctl reboot' >/dev/null 2>&1 || true
+fi
+
+title "Done"
+gum style --padding "0 2" \
+  "Next steps for $host:" \
+  "" \
+  "1. Firmware: Secure Boot in Setup Mode (keys cleared), installer medium removed." \
+  "2. First boot: LUKS passphrase; Secure Boot keys are generated, then it reboots by itself." \
+  "3. Second boot: the keys get enrolled, Secure Boot is on (check with: sbctl status)." \
+  "4. Bind LUKS to the TPM on the machine:" \
+  "   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 $luks_device" \
+  "5. Commit the new files (git status): at least $recovery_file."
