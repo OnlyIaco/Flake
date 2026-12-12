@@ -6,6 +6,7 @@ in
   # Shared by every machine; imported by the workstation and server roles.
   flake.modules.nixos.base = {
     imports = [
+      nixos.boot
       nixos.disko
       nixos.home-manager
       nixos.locale
