@@ -12,6 +12,7 @@ in
   flake.modules.nixos.vm = {
     imports = [
       nixos.workstation
+      nixos.openssh
     ];
 
     networking = {
