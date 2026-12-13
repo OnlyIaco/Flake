@@ -12,6 +12,9 @@
         ];
         # Deduplicate identical files in the store with hard links on every build.
         auto-optimise-store = true;
+        # Accept unsigned store paths (systems built elsewhere) from wheel too, root already is:
+        # needed by `nixos-rebuild --target-host`. wheel can already become root with sudo.
+        trusted-users = [ "@wheel" ];
       };
 
       gc = {
