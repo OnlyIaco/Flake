@@ -21,6 +21,11 @@ in
         ];
         hashedPasswordFile = config.sops.secrets.iaco-password.path;
         # Shell: bash by default, zsh where the zsh feature is imported.
+
+        # SSH Key for machines that import openssh
+        openssh.authorizedKeys.keys = [
+          "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBJW401GDvyYCMmXoroIBy7OKtdLfv5koDPaDPvlJHBuUScCLdspZU+WD2SzwCtcrvqnqMyZMJao49vd2/8hIY/JHvSuxTIcEpFJ+FsLPD/u8vJh6h1lRUwuuE500LA00mA== me@iacot.it"
+        ];
       };
 
       home-manager.users.iaco = {
