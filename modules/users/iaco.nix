@@ -36,5 +36,11 @@ in
   flake.modules.homeManager.iaco = {
     # Release of the first HM activation: never change it afterwards.
     home.stateVersion = "26.11";
+
+    # Git identity, for machines that import the git feature.
+    programs.git.settings.user = {
+      name = "Iaco";
+      email = "me@iacot.it";
+    };
   };
 }

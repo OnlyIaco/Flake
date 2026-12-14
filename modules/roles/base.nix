@@ -16,6 +16,8 @@ in
       nixos.swap
       nixos.users
 
+      nixos.git
+
       nixos.iaco
     ];
   };
