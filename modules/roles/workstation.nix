@@ -7,6 +7,8 @@ in
   flake.modules.nixos.workstation = {
     imports = [
       nixos.base
+
+      nixos.zsh
     ];
   };
 }
