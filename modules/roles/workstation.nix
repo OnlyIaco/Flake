@@ -10,6 +10,7 @@ in
 
       nixos.zsh
 
+      nixos.gh
       nixos.gpg
     ];
   };
