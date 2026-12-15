@@ -17,11 +17,7 @@
         trusted-users = [ "@wheel" ];
       };
 
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
-      };
+      # Garbage collection: done by nh (features/cli/nh.nix).
     };
 
     nixpkgs.config.allowUnfree = true;

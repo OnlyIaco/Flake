@@ -17,6 +17,7 @@ in
       nixos.users
 
       nixos.git
+      nixos.nh
 
       nixos.iaco
     ];
