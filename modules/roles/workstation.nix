@@ -12,6 +12,7 @@ in
 
       nixos.gh
       nixos.gpg
+      nixos.nom
     ];
   };
 }
