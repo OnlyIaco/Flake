@@ -9,6 +9,8 @@ in
       nixos.base
 
       nixos.zsh
+
+      nixos.gpg
     ];
   };
 }
