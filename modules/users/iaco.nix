@@ -38,9 +38,19 @@ in
     home.stateVersion = "26.11";
 
     # Git identity, for machines that import the git feature.
-    programs.git.settings.user = {
-      name = "Iaco";
-      email = "me@iacot.it";
+    programs.git = {
+      settings.user = {
+        name = "Iaco";
+        email = "me@iacot.it";
+      };
+
+      # Every commit and tag is signed: on machines without the private key
+      # (imported by hand with `gpg --import`), committing fails on purpose.
+      signing = {
+        format = "openpgp";
+        key = "71E8E2492EA18A8E";
+        signByDefault = true;
+      };
     };
   };
 }
