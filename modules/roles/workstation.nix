@@ -8,6 +8,8 @@ in
     imports = [
       nixos.base
 
+      nixos.kernel-latest
+
       nixos.zsh
 
       nixos.bat
