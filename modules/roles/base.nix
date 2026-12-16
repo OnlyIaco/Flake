@@ -16,8 +16,11 @@ in
       nixos.swap
       nixos.users
 
+      nixos.btop
+      nixos.fd
       nixos.git
       nixos.nh
+      nixos.ripgrep
 
       nixos.iaco
     ];
