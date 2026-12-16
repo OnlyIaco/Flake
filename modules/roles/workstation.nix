@@ -10,9 +10,14 @@ in
 
       nixos.zsh
 
+      nixos.bat
+      nixos.eza
+      nixos.fastfetch
+      nixos.fzf
       nixos.gh
       nixos.gpg
       nixos.nom
+      nixos.zoxide
     ];
   };
 }
