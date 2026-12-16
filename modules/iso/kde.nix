@@ -39,9 +39,6 @@ in
             user = "nixos";
           };
         };
-
-        # The locale feature only sets the console keymap.
-        xserver.xkb.layout = "it";
       };
       environment.plasma6.excludePackages = [ pkgs.kdePackages.plasma-workspace-wallpapers ];
 

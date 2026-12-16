@@ -21,6 +21,8 @@ in
       };
     };
 
+    # Italian keyboard: text console and graphical sessions (unused where there is none).
     console.keyMap = "it";
+    services.xserver.xkb.layout = "it";
   };
 }
