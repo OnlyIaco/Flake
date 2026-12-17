@@ -49,9 +49,11 @@ in
       enable = true;
 
       # Ghostty as KDE's terminal: "Open Terminal Here" in Dolphin, apps that need a terminal…
+      # and Firefox as its browser (System Settings → Default Applications).
       configFile.kdeglobals.General = {
         TerminalApplication = "ghostty";
         TerminalService = "com.mitchellh.ghostty.desktop";
+        BrowserApplication = "firefox.desktop";
       };
       # …and on Ctrl+Alt+T (Konsole's shortcut, which is gone with it).
       shortcuts."services/com.mitchellh.ghostty.desktop"._launch = "Ctrl+Alt+T";

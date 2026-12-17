@@ -27,7 +27,7 @@
               iconTasks.launchers = [
                 "applications:systemsettings.desktop"
                 "preferred://filemanager"
-                "preferred://browser"
+                "applications:firefox.desktop"
                 "applications:com.mitchellh.ghostty.desktop"
               ];
             }
