@@ -11,6 +11,7 @@ in
       imports = [
         nixos.audio
         nixos.fonts
+        nixos.theme
       ];
 
       # xdg-open & co.: open files and links with the default application.

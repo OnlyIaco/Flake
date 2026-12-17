@@ -11,12 +11,7 @@
           nerd-fonts.jetbrains-mono # JetBrains Mono with Nerd Font icons
         ];
 
-        fontconfig.defaultFonts = {
-          serif = [ "Noto Serif" ];
-          sansSerif = [ "Noto Sans" ];
-          monospace = [ "JetBrainsMono Nerd Font" ];
-          emoji = [ "Noto Color Emoji" ];
-        };
+        # Default fonts (serif, sans, monospace, emoji) are set by Stylix (modules/desktop/theme.nix).
       };
     };
 }
