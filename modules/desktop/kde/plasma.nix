@@ -16,10 +16,12 @@ in
       };
 
       # Software comes from the flake, so the store has nothing to offer.
+      # Konsole is replaced by Ghostty (this also drops Dolphin's built-in terminal panel, F4).
       environment.plasma6.excludePackages = with pkgs.kdePackages; [
         discover
         qrca
         elisa
+        konsole
       ];
 
       # Don't install the KDE's Personal Information Management
@@ -45,6 +47,14 @@ in
 
     programs.plasma = {
       enable = true;
+
+      # Ghostty as KDE's terminal: "Open Terminal Here" in Dolphin, apps that need a terminal…
+      configFile.kdeglobals.General = {
+        TerminalApplication = "ghostty";
+        TerminalService = "com.mitchellh.ghostty.desktop";
+      };
+      # …and on Ctrl+Alt+T (Konsole's shortcut, which is gone with it).
+      shortcuts."services/com.mitchellh.ghostty.desktop"._launch = "Ctrl+Alt+T";
     };
   };
 }

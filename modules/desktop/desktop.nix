@@ -13,6 +13,8 @@ in
         nixos.fonts
         nixos.icons
         nixos.theme
+
+        nixos.ghostty
       ];
 
       # xdg-open & co.: open files and links with the default application.

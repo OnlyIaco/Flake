@@ -28,6 +28,7 @@
                 "applications:systemsettings.desktop"
                 "preferred://filemanager"
                 "preferred://browser"
+                "applications:com.mitchellh.ghostty.desktop"
               ];
             }
             "org.kde.plasma.marginsseparator"
