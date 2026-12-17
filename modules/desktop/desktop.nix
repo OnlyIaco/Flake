@@ -11,6 +11,7 @@ in
       imports = [
         nixos.audio
         nixos.fonts
+        nixos.icons
         nixos.theme
       ];
 
