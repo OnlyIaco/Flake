@@ -14,6 +14,7 @@ in
         nixos.icons
         nixos.theme
 
+        nixos.firefox
         nixos.ghostty
       ];
 
