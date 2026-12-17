@@ -41,7 +41,7 @@ in
 
       oh-my-zsh = {
         enable = true;
-        theme = "darkblood";
+        theme = ""; # custom prompt below
         plugins = [
           "colored-man-pages"
           "extract" # `extract <archive>`
@@ -51,7 +51,18 @@ in
         ];
       };
 
+      # darkblood's layout in the Graphite greys (terminal colours, so it follows the palette):
+      #   ┌[iaco@vm] [/dev/pts/1] [main ⚡] [1]    frame: 8 (base03), content: bold 15 (base07),
+      #   └[~/Shared/Flake]>                       exit code (only after a failure): 7 (base05)
       initContent = ''
+        ZSH_THEME_GIT_PROMPT_PREFIX="%F{8}[%B%F{15}"
+        ZSH_THEME_GIT_PROMPT_SUFFIX="%b%F{8}] "
+        ZSH_THEME_GIT_PROMPT_DIRTY="%b %F{8}⚡"
+        ZSH_THEME_GIT_PROMPT_CLEAN=""
+        PROMPT='%F{8}┌[%B%F{15}%n%b%F{8}@%B%F{15}%m%b%F{8}] [%B%F{15}/dev/%y%b%F{8}] $(git_prompt_info)%(?..%F{8}[%F{7}%?%F{8}])
+        %F{8}└[%B%F{15}%~%b%F{8}]>%f '
+        PS2='%F{8} |>%f '
+
         # Empty line before every prompt except the first one (and the first after `clear`).
         _prompt_spacer() {
           [[ -n $_prompt_drawn ]] && print
