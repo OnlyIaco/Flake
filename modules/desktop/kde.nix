@@ -22,7 +22,11 @@ in
       };
 
       # Software comes from the flake, so the store has nothing to offer.
-      environment.plasma6.excludePackages = [ pkgs.kdePackages.discover ];
+      environment.plasma6.excludePackages = with pkgs.kdePackages; [
+        discover
+        qrca
+        elisa
+      ];
 
       # Don't install the KDE's Personal Information Management
       programs.kde-pim.enable = false;
