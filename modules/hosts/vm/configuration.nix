@@ -13,6 +13,8 @@ in
     imports = [
       nixos.workstation
       nixos.openssh
+
+      nixos.kde
     ];
 
     networking = {
