@@ -18,6 +18,7 @@
         # Graphite: grey interface, desaturated accents (still readable in diffs and errors).
         base16Scheme = {
           scheme = "Graphite";
+          slug = "graphite"; # used in generated file names
           author = "Iaco";
           # Interface: backgrounds → text.
           base00 = "111111"; # background
@@ -69,11 +70,15 @@
             name = "Noto Color Emoji";
           };
         };
+
+        # No GNOME desktops: skips fetching GNOME Shell and building its theme.
+        targets.gnome.enable = false;
       };
 
       home-manager.sharedModules = [
         {
           stylix.enableReleaseChecks = false;
+          stylix.targets.gnome.enable = false;
           # River isn't used, and Stylix still sets its pre-rename options (now river-classic),
           # which prints a warning. Drop when Stylix catches up.
           stylix.targets.river.enable = false;
