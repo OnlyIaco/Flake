@@ -24,6 +24,9 @@ in
       # Software comes from the flake, so the store has nothing to offer.
       environment.plasma6.excludePackages = [ pkgs.kdePackages.discover ];
 
+      # Don't install the KDE's Personal Information Management
+      programs.kde-pim.enable = false;
+
       # Under Plasma, Qt apps take their colours from KDE (the Graphite scheme below):
       # Stylix's Qt target only supports qtct and would just warn.
       stylix.targets.qt.enable = false;
