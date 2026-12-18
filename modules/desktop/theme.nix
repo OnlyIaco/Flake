@@ -19,6 +19,7 @@
         base16Scheme = {
           scheme = "Graphite";
           slug = "graphite"; # used in generated file names
+          variant = "dark"; # read by app themes generated from the scheme (e.g. Zed's appearance)
           author = "Iaco";
           # Interface: backgrounds → text.
           base00 = "111111"; # background
