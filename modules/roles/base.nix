@@ -16,11 +16,15 @@ in
       nixos.swap
       nixos.users
 
+      nixos.archives
       nixos.btop
       nixos.fd
       nixos.git
+      nixos.network
       nixos.nh
       nixos.ripgrep
+      nixos.tldr
+      nixos.tools
 
       nixos.iaco
     ];
