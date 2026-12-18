@@ -22,8 +22,8 @@ in
 
       isoImage.edition = "kde";
 
-      # Plasma 6 with automatic login (user `nixos`, passwordless sudo).
-      # TODO: import the shared kde feature once it exists, instead of configuring Plasma here.
+      # Plasma 6 with automatic login (user `nixos`, passwordless sudo). Standalone on purpose:
+      # the shared kde module asks for a password at login and carries iaco's own setup.
       services = {
         desktopManager.plasma6 = {
           enable = true;
