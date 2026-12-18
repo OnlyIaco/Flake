@@ -13,11 +13,13 @@ in
       nixos.zsh
 
       nixos.bat
+      nixos.development
       nixos.eza
       nixos.fastfetch
       nixos.fzf
       nixos.gh
       nixos.gpg
+      nixos.media
       nixos.nom
       nixos.zoxide
     ];
