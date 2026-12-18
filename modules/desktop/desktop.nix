@@ -14,8 +14,19 @@ in
         nixos.icons
         nixos.theme
 
+        nixos.chromium
         nixos.firefox
         nixos.ghostty
+        nixos.gimp
+        nixos.keepassxc
+        nixos.libreoffice
+        nixos.obs
+        nixos.obsidian
+        nixos.picard
+        nixos.thunderbird
+        nixos.vesktop
+        nixos.vlc
+        nixos.wireshark
         nixos.zed
       ];
 

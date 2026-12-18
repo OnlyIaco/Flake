@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.iaco =
-    { config, ... }:
+    { config, lib, ... }:
     {
       # Hashed password from secrets/<hostname>.yaml (one password per host),
       # decrypted before users are created.
@@ -18,7 +18,8 @@ in
         extraGroups = [
           "wheel" # sudo
           "networkmanager" # manage connections without sudo
-        ];
+        ]
+        ++ lib.optional config.programs.wireshark.enable "wireshark"; # capture without sudo
         hashedPasswordFile = config.sops.secrets.iaco-password.path;
         # Shell: bash by default, zsh where the zsh feature is imported.
 
