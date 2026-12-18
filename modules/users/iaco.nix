@@ -19,7 +19,8 @@ in
           "wheel" # sudo
           "networkmanager" # manage connections without sudo
         ]
-        ++ lib.optional config.programs.wireshark.enable "wireshark"; # capture without sudo
+        ++ lib.optional config.programs.wireshark.enable "wireshark" # capture without sudo
+        ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"; # system VMs without sudo
         hashedPasswordFile = config.sops.secrets.iaco-password.path;
         # Shell: bash by default, zsh where the zsh feature is imported.
 
