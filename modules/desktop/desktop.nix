@@ -16,6 +16,7 @@ in
 
         nixos.firefox
         nixos.ghostty
+        nixos.zed
       ];
 
       # xdg-open & co.: open files and links with the default application.
