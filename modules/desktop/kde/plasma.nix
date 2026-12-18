@@ -17,11 +17,13 @@ in
 
       # Software comes from the flake, so the store has nothing to offer.
       # Konsole is replaced by Ghostty (this also drops Dolphin's built-in terminal panel, F4).
+      # No KRDP: a remote desktop server, unreachable anyway with every port closed.
       environment.plasma6.excludePackages = with pkgs.kdePackages; [
         discover
         qrca
         elisa
         konsole
+        krdp
       ];
 
       # Don't install the KDE's Personal Information Management
