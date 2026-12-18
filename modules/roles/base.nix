@@ -8,6 +8,7 @@ in
     imports = [
       nixos.boot
       nixos.disko
+      nixos.firmware
       nixos.home-manager
       nixos.locale
       nixos.networking
