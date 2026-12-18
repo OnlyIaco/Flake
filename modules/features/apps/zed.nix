@@ -115,6 +115,12 @@ in
               "!pyright"
               "!pylsp"
             ];
+            # package-version-server only adds npm version hovers in package.json, and Zed's
+            # download of it doesn't run on NixOS: json-language-server alone covers JSON.
+            JSON.language_servers = [
+              "json-language-server"
+              "!package-version-server"
+            ];
             # Only solargraph (from Nix): the others would be installed with gem
             Ruby.language_servers = [
               "solargraph"
