@@ -41,8 +41,8 @@
           base0F = "8f8074"; # brown: deprecated
         };
 
-        # "Val Masino" by Fabrizio Conti, free under the Unsplash License:
-        # https://unsplash.com/photos/silhouette-of-mountains-m5fHSKYSflI
+        # "An aerial view of a city at night" by Nat, free under the Unsplash License:
+        # https://unsplash.com/photos/an-aerial-view-of-a-city-at-night-z1JBp4WS2Gg
         # Only the wallpaper: the colours come from the scheme above, not from the image.
         image = ../../assets/wallpaper.jpg;
 
