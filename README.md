@@ -92,10 +92,13 @@ Remove the installer medium.
 
 ### 6. Bind LUKS to the TPM
 
-Only once Secure Boot is on (the TPM key is tied to it, PCR 7):
+Only once Secure Boot is on. The TPM key is tied to the Secure Boot state (PCR 7) and to PCR 15 still
+being zero: the initrd measures the volume key into PCR 15 right after unlocking, so the key can't be
+unsealed by whatever boots afterwards (e.g. from a look-alike LUKS volume swapped in by an attacker).
+PCR 15 is given explicitly because on the running system it's no longer zero.
 
 ```sh
-sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-partlabel/disk-main-luks
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7+15:sha256=0000000000000000000000000000000000000000000000000000000000000000 /dev/disk/by-partlabel/disk-main-luks
 sudo systemd-cryptenroll /dev/disk/by-partlabel/disk-main-luks   # slots: password, recovery, tpm2
 ```
 
@@ -151,7 +154,7 @@ Then continue from [5. First boots](#5-first-boots), and store the recovery key 
 - **Disk won't unlock with the TPM** (e.g. after a firmware update or Secure Boot change): type the passphrase or the recovery key at the prompt, then re-bind the TPM:
 
   ```sh
-  sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-partlabel/disk-main-luks
+  sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7+15:sha256=0000000000000000000000000000000000000000000000000000000000000000 /dev/disk/by-partlabel/disk-main-luks
   ```
 
 - **Read a recovery key** (needs the master key):

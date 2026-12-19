@@ -385,5 +385,5 @@ gum style --padding "0 2" \
   "2. First boot: LUKS passphrase; Secure Boot keys are generated, then it reboots by itself." \
   "3. Second boot: the keys get enrolled, Secure Boot is on (check with: sbctl status)." \
   "4. Bind LUKS to the TPM on the machine:" \
-  "   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 $luks_device" \
+  "   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7+15:sha256=$(printf '0%.0s' {1..64}) $luks_device" \
   "5. Commit the new files (git status): at least $recovery_file."

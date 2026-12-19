@@ -35,8 +35,14 @@
               settings = {
                 # TRIM on SSDs (reveals which blocks are in use, not their content).
                 allowDiscards = true;
-                # Try the TPM first (the systemd initrd, always on, handles it), then ask for the passphrase.
-                crypttabExtraOpts = [ "tpm2-device=auto" ];
+                crypttabExtraOpts = [
+                  # Try the TPM first (the systemd initrd, always on, handles it), then ask for the passphrase.
+                  "tpm2-device=auto"
+                  # Once unlocked, measure the volume key into PCR 15. The TPM key is enrolled with
+                  # PCR 15 = 0 (README, step 6), so it only unseals before any volume is unlocked:
+                  # a look-alike LUKS volume unlocked first can't boot into a system that unseals ours.
+                  "tpm2-measure-pcr=yes"
+                ];
               };
               content = {
                 type = "filesystem";
