@@ -23,6 +23,10 @@ in
         window-decoration = "server";
         gtk-titlebar = false;
 
+        # Initial size in cells (columns × rows): both must be set, or Ghostty ignores them.
+        window-width = 120;
+        window-height = 25;
+
         window-padding-x = 8;
         window-padding-y = 8;
 
