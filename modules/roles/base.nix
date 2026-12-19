@@ -24,6 +24,7 @@ in
       nixos.network
       nixos.nh
       nixos.ripgrep
+      nixos.ssh
       nixos.tldr
       nixos.tools
 
