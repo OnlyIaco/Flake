@@ -12,6 +12,9 @@ in
       nixos.workstation
 
       nixos.kde
+
+      nixos.bluetooth
+      nixos.smartd
     ];
 
     networking = {
