@@ -29,13 +29,15 @@ in
         # Lock screen (locking without logging out): same wallpaper as the desktop.
         kscreenlocker.appearance.wallpaper = config.stylix.image;
 
+        # One size for all of Plasma's text (Stylix's application size, set in theme.nix):
+        # mixing in its desktop size left menus, toolbars and titles smaller than the rest.
         fonts = {
           general = font fonts.sansSerif.name fonts.sizes.applications;
           fixedWidth = font fonts.monospace.name fonts.sizes.terminal;
-          small = font fonts.sansSerif.name fonts.sizes.desktop;
-          toolbar = font fonts.sansSerif.name fonts.sizes.desktop;
-          menu = font fonts.sansSerif.name fonts.sizes.desktop;
-          windowTitle = font fonts.sansSerif.name fonts.sizes.desktop;
+          small = font fonts.sansSerif.name fonts.sizes.applications;
+          toolbar = font fonts.sansSerif.name fonts.sizes.applications;
+          menu = font fonts.sansSerif.name fonts.sizes.applications;
+          windowTitle = font fonts.sansSerif.name fonts.sizes.applications;
         };
       };
     };

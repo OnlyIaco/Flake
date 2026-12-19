@@ -70,6 +70,14 @@
             package = pkgs.noto-fonts-color-emoji;
             name = "Noto Color Emoji";
           };
+
+          # One size everywhere: apps, desktop (Plasma, window titles), popups and terminals.
+          sizes = {
+            applications = 11;
+            desktop = 11;
+            popups = 11;
+            terminal = 11;
+          };
         };
 
         # No GNOME desktops: skips fetching GNOME Shell and building its theme.
