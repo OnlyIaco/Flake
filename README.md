@@ -4,7 +4,7 @@
 
 | **Hostname** |      **Machine**     |    **Role**   |
 |:------------:|:--------------------:|:-------------:|
-|  `Vivobook`  | Asus Vivobook X515JA | `workstation` |
+|  `vivobook`  | Asus Vivobook X515JA | `workstation` |
 |     `vm`     | QEMU Virtual Machine | `workstation` |
 
 ## Installation
