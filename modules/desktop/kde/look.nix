@@ -21,6 +21,7 @@ in
           cursor = {
             theme = config.stylix.cursor.name;
             size = config.stylix.cursor.size;
+            cursorFeedback = "None"; # no bouncing app icon next to the cursor while an app starts
           };
           wallpaper = config.stylix.image;
         };
