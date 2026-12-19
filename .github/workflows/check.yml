@@ -1,0 +1,38 @@
+# Checks every push to main and every pull request: formatting and evaluation of every host
+# and ISO. Only evaluates: nothing is built or downloaded beyond what evaluation needs.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only token: the job only reads the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run still going.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Format and evaluate
+    runs-on: ubuntu-latest
+    steps:
+      # Actions pinned to a commit (the tag is only a comment): a moved tag can't change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Formatting (nix fmt changes nothing)
+        run: |
+          nix fmt
+          git diff --exit-code
+
+      - name: Evaluate hosts and ISOs
+        run: nix flake check
