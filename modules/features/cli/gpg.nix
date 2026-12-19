@@ -6,6 +6,10 @@ in
   # GnuPG and its agent for every Home Manager user. Keys and git signing are per user (users/).
   flake.modules.nixos.gpg = {
     home-manager.sharedModules = [ homeManager.gpg ];
+
+    environment.sessionVariables = {
+      PINENTRY_KDE_USE_WALLET = 1;
+    };
   };
 
   flake.modules.homeManager.gpg =
