@@ -17,6 +17,7 @@ in
       nixos.smartd
 
       nixos.tailscale
+      nixos.kdeconnect
 
       inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
       inputs.nixos-hardware.nixosModules.common-gpu-amd
