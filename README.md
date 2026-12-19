@@ -69,7 +69,7 @@ nix run .#install
 It asks, in order:
 
 1. **Target**: IP and SSH user (`root` on our ISOs). On any other Linux it offers to replace it with the NixOS installer via kexec.
-2. **Host**: an existing one, or **+ New host**: name, role, disk (menu of the target's disks), password of `iaco`. It then writes `modules/hosts/<name>/`, the age key (`~/.config/sops/age/hosts/<name>.txt`), `.sops.yaml` and `secrets/<name>.yaml`.
+2. **Host**: an existing one, or **+ New host**: name, role, desktop (workstations only: a folder of `modules/desktop`, or none), disk (menu of the target's disks), password of `iaco`. Opt-in features (Bluetooth, Tailscale…) are added to `configuration.nix` by hand afterwards. It then writes `modules/hosts/<name>/`, the age key (`~/.config/sops/age/hosts/<name>.txt`), `.sops.yaml` and `secrets/<name>.yaml`.
 3. **LUKS passphrase** (fallback unlock: keep it safe).
 4. **Summary**: type the host name to confirm. **The disk is erased.**
 

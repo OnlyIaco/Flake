@@ -150,7 +150,7 @@ sops_add_host() {
 }
 
 new_host() {
-  local name role disk_line disk password password2 hash state_version hw dir key_file pub
+  local name role desktop choice imports disk_line disk password password2 hash state_version hw dir key_file pub
 
   # Questions first: nothing is written until all answers are in.
   name=$(gum input --header "New host name (lowercase letters, digits, dashes)" --placeholder "desktop")
@@ -161,6 +161,20 @@ new_host() {
 
   mapfile -t roles < <(find modules/roles -maxdepth 1 -name '*.nix' ! -name base.nix -printf '%f\n' | sed 's/\.nix$//' | sort)
   role=$(gum choose --header "Role of $name" "${roles[@]}")
+
+  # Workstations get a desktop: each folder in modules/desktop is one, named like its module
+  # (modules/desktop/kde → nixos.kde). Servers stay headless.
+  desktop=""
+  if [[ $role == workstation ]]; then
+    mapfile -t desktops < <(find modules/desktop -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+    choice=$(gum choose --header "Desktop of $name" "${desktops[@]}" "none")
+    [[ -n $choice ]] || die "No desktop chosen."
+    if [[ $choice != none ]]; then
+      [[ $(nix eval .#modules.nixos --apply "m: m ? \"$choice\"") == true ]] ||
+        die "modules/desktop/$choice has no matching nixos.$choice module."
+      desktop=$choice
+    fi
+  fi
 
   mapfile -t disks < <(list_disks)
   ((${#disks[@]} > 0)) || die "No disks found on the target."
@@ -184,6 +198,12 @@ new_host() {
   mkdir -p "$dir"
   created+=("$dir")
 
+  # Role, then the desktop (if any) in its own group, as in hand-written hosts.
+  imports="nixos.$role"
+  if [[ -n $desktop ]]; then
+    imports+=$'\n\n'"      nixos.$desktop"
+  fi
+
   cat >"$dir/configuration.nix" <<EOF
 { config, inputs, ... }:
 let
@@ -196,7 +216,7 @@ in
 
   flake.modules.nixos.$name = {
     imports = [
-      nixos.$role
+      $imports
     ];
 
     networking = {
@@ -255,7 +275,7 @@ EOF
     die "The new host does not evaluate."
 
   creating_host=0
-  info "Created host $name ($role, $disk, stateVersion $state_version)."
+  info "Created host $name ($role${desktop:+, $desktop}, $disk, stateVersion $state_version)."
 
   if [[ -f secrets/common.yaml ]]; then
     gum spin --title "Adding $name to secrets/common.yaml…" -- sops updatekeys --yes secrets/common.yaml ||
