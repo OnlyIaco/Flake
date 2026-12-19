@@ -36,6 +36,10 @@ in
       enableDefaultConfig = false;
 
       settings = {
+        "*" = {
+          setEnv = "TERM=xterm-256color";
+        };
+
         # identitiesOnly: offer only this key, not every key the agent holds (with several keys
         # loaded, the forge would take the first one it knows, possibly the wrong account).
         "github.com" = {
