@@ -9,7 +9,12 @@ in
   };
 
   flake.modules.homeManager.zed =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       programs.zed-editor = {
         enable = true;
@@ -82,6 +87,10 @@ in
           disable_ai = true;
 
           # Appearance Settings (theme and fonts: Stylix)
+          # Zed's ui_font_size is a base size, not the labels' size: they are drawn at 0.875 of it.
+          # Stylix sets it to the application size (11 pt = 14.67 px), so labels came out at ~9.6 pt;
+          # dividing by 0.875 brings them to the application size, like the rest of the desktop.
+          ui_font_size = lib.mkForce (config.stylix.fonts.sizes.applications * 4.0 / 3.0 / 0.875);
           base_keymap = "VSCode";
           title_bar.show_sign_in = false;
 
