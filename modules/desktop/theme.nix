@@ -25,7 +25,7 @@
           base00 = "111111"; # background
           base01 = "1b1b1b"; # panels, sidebars, line numbers
           base02 = "2a2a2a"; # selection, hover
-          base03 = "555555"; # comments, disabled text
+          base03 = "666666"; # comments, disabled text (also the terminal's bright black: ~3.3:1)
           base04 = "8c8c8c"; # secondary text, status bars
           base05 = "c6c6c6"; # main text
           base06 = "e2e2e2"; # bright text, accent
@@ -38,7 +38,7 @@
           base0C = "80a6a6"; # cyan: regex, diff headers
           base0D = "8496ad"; # blue: functions, folders
           base0E = "a38cad"; # purple: keywords
-          base0F = "8f8074"; # brown: deprecated
+          base0F = "7d736b"; # brown: deprecated (darker and greyer than orange, same hue)
         };
 
         # "An aerial view of a city at night" by Nat, free under the Unsplash License:
