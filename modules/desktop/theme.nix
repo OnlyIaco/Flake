@@ -71,10 +71,11 @@
             name = "Noto Color Emoji";
           };
 
-          # One size everywhere: apps, desktop (Plasma, window titles), popups and terminals.
+          # 11 pt for what you read (apps, popups, terminals); 1 pt less for window titles
+          # (desktop), as in KDE's defaults, where titles are never bigger than the text.
           sizes = {
             applications = 11;
-            desktop = 11;
+            desktop = 10;
             popups = 11;
             terminal = 11;
           };

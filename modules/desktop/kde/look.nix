@@ -38,15 +38,17 @@ in
         # Lock screen (locking without logging out): same wallpaper as the desktop.
         kscreenlocker.appearance.wallpaper = config.stylix.image;
 
-        # One size for all of Plasma's text (Stylix's application size, set in theme.nix):
-        # mixing in its desktop size left menus, toolbars and titles smaller than the rest.
+        # KDE's proportions at Stylix's sizes (theme.nix): text, menus and toolbars at the
+        # application size; window titles at the smaller desktop size (Breeze's title bar grows
+        # with its font, and display scaling enlarges it further); small text 1 pt below that
+        # (KDE: 2 pt below the rest).
         fonts = {
           general = font fonts.sansSerif.name fonts.sizes.applications;
           fixedWidth = font fonts.monospace.name fonts.sizes.terminal;
-          small = font fonts.sansSerif.name fonts.sizes.applications;
+          small = font fonts.sansSerif.name (fonts.sizes.desktop - 1);
           toolbar = font fonts.sansSerif.name fonts.sizes.applications;
           menu = font fonts.sansSerif.name fonts.sizes.applications;
-          windowTitle = font fonts.sansSerif.name fonts.sizes.applications;
+          windowTitle = font fonts.sansSerif.name fonts.sizes.desktop;
         };
       };
     };
