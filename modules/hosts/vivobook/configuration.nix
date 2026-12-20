@@ -14,6 +14,7 @@ in
       nixos.kde
 
       nixos.bluetooth
+      nixos.fwupd
       nixos.smartd
     ];
 

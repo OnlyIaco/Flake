@@ -14,6 +14,8 @@ in
       nixos.kde
 
       nixos.bluetooth
+      nixos.bolt
+      nixos.fwupd
       nixos.smartd
 
       nixos.tailscale
