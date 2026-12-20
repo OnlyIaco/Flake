@@ -13,7 +13,7 @@ in
     {
       environment.systemPackages = [
         (pkgs.writeTextDir "share/color-schemes/Graphite.colors" (
-          lib.generators.toINI { } (
+          graphite.toINI lib (
             graphite.scheme {
               inherit lib;
               inherit (config.lib.stylix) colors;

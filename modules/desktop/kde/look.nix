@@ -11,8 +11,17 @@ in
         pointSize = size;
       };
       fonts = config.stylix.fonts;
+      colors = config.lib.stylix.colors.withHashtag;
     in
     {
+      # GTK apps (Firefox, Thunderbird, GIMP…) take Plasma's grey accent instead of Stylix's blue,
+      # so selections and switches match the Qt apps next to them.
+      stylix.targets.gtk.extraCss = ''
+        @define-color accent_color ${colors.base06};
+        @define-color accent_bg_color ${colors.base06};
+        @define-color accent_fg_color ${colors.base00};
+      '';
+
       programs.plasma = {
         workspace = {
           inherit (graphite) lookAndFeel;

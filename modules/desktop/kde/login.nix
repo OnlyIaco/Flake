@@ -12,7 +12,7 @@ in
       ...
     }:
     let
-      ini = lib.generators.toINI { };
+      ini = graphite.toINI lib;
       fonts = config.stylix.fonts;
       kdeFont = name: size: "${name},${toString size},-1,5,50,0,0,0,0,0";
 
