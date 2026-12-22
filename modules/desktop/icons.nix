@@ -25,6 +25,11 @@ let
         mkdir -p $out/share/icons/${name}
         cp -r actions apps categories devices emblems mimetypes places preferences status index.theme \
           $out/share/icons/${name}/
+
+        # Fallbacks for icons YAMIS lacks: only the installed ones (see the module below). The
+        # others (Papirus-Dark, Cosmic, Adwaita) added nothing and printed a warning in every Qt app.
+        substituteInPlace $out/share/icons/${name}/index.theme \
+          --replace-fail "Inherits=Papirus-Dark,breeze-dark,Cosmic,Adwaita,hicolor" "Inherits=breeze-dark,hicolor"
         runHook postInstall
       '';
 
@@ -48,7 +53,11 @@ in
   flake.modules.nixos.icons =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ (yamis pkgs) ];
+      environment.systemPackages = [
+        (yamis pkgs)
+        # Breeze Dark fills the icons YAMIS lacks; Plasma installs it too, not every desktop does.
+        pkgs.kdePackages.breeze-icons
+      ];
 
       stylix.icons = {
         enable = true;
