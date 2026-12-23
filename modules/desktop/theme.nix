@@ -86,13 +86,21 @@
       };
 
       home-manager.sharedModules = [
-        {
-          stylix.enableReleaseChecks = false;
-          stylix.targets.gnome.enable = false;
-          # River isn't used, and Stylix still sets its pre-rename options (now river-classic),
-          # which prints a warning. Drop when Stylix catches up.
-          stylix.targets.river.enable = false;
-        }
+        (
+          { lib, ... }:
+          {
+            stylix.enableReleaseChecks = false;
+            stylix.targets.gnome.enable = false;
+            # River isn't used, and Stylix still sets its pre-rename options (now river-classic),
+            # which prints a warning. Drop when Stylix catches up.
+            stylix.targets.river.enable = false;
+
+            # GTK 3 apps: the dark adw-gtk3 under Stylix's colours, not the light one Stylix picks.
+            # The light theme writes some colours as literals that the palette can't override,
+            # e.g. near-black text on message dialog buttons (virt-manager's yes/no prompts).
+            gtk.theme.name = lib.mkForce "adw-gtk3-dark";
+          }
+        )
       ];
     };
 }
