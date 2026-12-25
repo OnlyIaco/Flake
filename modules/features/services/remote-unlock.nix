@@ -88,8 +88,11 @@
           services.tailscaled = {
             description = "Tailscale (initrd, for remote unlock)";
             wantedBy = [ "initrd.target" ];
+            # Only once the NIC has an address: with an OAuth secret, `tailscale up` first asks
+            # Tailscale's API for a key and fails at once, without retrying, if DNS can't resolve yet.
+            wants = [ "network-online.target" ];
             after = [
-              "network.target"
+              "network-online.target"
               "initrd-nixos-copy-secrets.service"
             ];
             before = [ "shutdown.target" ];
@@ -101,7 +104,7 @@
               # Tailscale address are passed to local services (sshd). `mem:` keeps no state, so it
               # joins as an ephemeral node on every boot.
               ExecStart = "${tailscale}/bin/tailscaled --state=mem: --statedir=/run/tailscale --socket=${socket} --tun=userspace-networking";
-              # Waits for the network and the control server, however long they take.
+              # Then waits for the control server, however long it takes (on failure: Restart below).
               ExecStartPost = lib.concatStringsSep " " [
                 "${tailscale}/bin/tailscale --socket=${socket} up"
                 "--auth-key=file:/etc/tailscale/auth-key"
