@@ -127,6 +127,75 @@ git commit -m "chore(<Host>): Replace LUKS recovery key"
 git push
 ```
 
+## Remote unlock (hosts without a usable TPM)
+
+Hosts importing `nixos.remote-unlock` (e.g. `nuc`) can be unlocked over SSH: the initrd joins the tailnet
+as `<host>-unlock` and asks for the LUKS passphrase on login. Its SSH host key and Tailscale key end up
+readable on the unencrypted ESP, so both are dedicated to this and the key's tag can reach nothing.
+
+### Once, in the Tailscale admin console
+
+1. **Policy file**: a tag for the initrd nodes, reachable on port 22 only from your own devices. Make sure
+   no grant has `"*"` as `src` (it includes tagged nodes too), so `tag:unlock` can't reach anything,
+   and add a test so later edits can't change that:
+
+   ```jsonc
+   "tagOwners": { "tag:unlock": ["autogroup:admin"] },
+   "grants": [
+     {"src": ["autogroup:member"], "dst": ["tag:unlock"], "ip": ["tcp:22"]},
+     // …your other grants
+   ],
+   "tests": [
+     {"src": "tag:unlock", "deny": ["tag:server:22", "tag:relay:22", "100.64.0.1:22"]},
+   ],
+   ```
+
+2. **OAuth client** (Settings → Trust credentials → Credential → OAuth): *Auth keys: Write*, tag
+   `tag:unlock` (listed once the policy above is saved). Its secret, unlike an auth key, doesn't
+   expire. Keep the secret (not the client ID) for the next step.
+
+### Once, in the host's secrets (from the PC, with the master key)
+
+Both values go into `secrets/<host>.yaml`; `sops set` reads them as JSON from stdin, so they never
+appear on a command line or unencrypted in the repository:
+
+```sh
+host=<host>
+json() { python3 -I -c 'import json, sys; print(json.dumps(sys.stdin.read()))'; }
+
+# SSH host key of the initrd: generated in a temporary folder, kept only encrypted
+tmp=$(mktemp -d) && ssh-keygen -q -t mldsa44-ed25519 -N "" -C "$host-unlock" -f "$tmp/key" &&
+  json < "$tmp/key" | sops set --value-stdin "secrets/$host.yaml" '["initrd-ssh-host-key"]'
+rm -rf "$tmp"
+
+# The OAuth secret, as `tskey-client-…?ephemeral=true&preauthorized=true` (not echoed, not in the history)
+read -rs KEY && printf '%s' "$KEY" | json | sops set --value-stdin "secrets/$host.yaml" '["initrd-tailscale-auth-key"]' && unset KEY
+```
+
+### Rebuilding
+
+The secrets are copied into the initrd when the boot loader is installed, which `switch` does
+*before* sops-nix decrypts them. So the first time, and after changing either secret, activate once
+without touching the boot loader, then switch:
+
+```sh
+nh os test . && nh os switch .
+```
+
+Ordinary rebuilds need nothing special (the secrets are already decrypted from the last boot).
+
+### Unlocking
+
+After a reboot, from any of your devices on the tailnet:
+
+```sh
+ssh root@nuc-unlock    # asks for the LUKS passphrase, then the connection closes and the system boots
+```
+
+`nuc-unlock` leaves the tailnet as soon as the disk is unlocked. Without Tailscale, the initrd's sshd
+also answers on the LAN: `ssh -o HostKeyAlias=nuc-unlock root@<LAN IP>` (the alias keeps its host key
+apart from the system's, which has the same address).
+
 ## Manual install (without the script)
 
 From the ISO, as root, with the repository cloned on it:
