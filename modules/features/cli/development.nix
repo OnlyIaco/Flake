@@ -8,8 +8,11 @@
         # C/C++
         gcc
         gnumake
-        # Python (nixpkgs' default version)
-        python3
+        # Python (nixpkgs' default version). Without its `doc` attribute: NixOS installs every
+        # package's `doc` (documentation.doc), and for Python that's a separate package building
+        # the HTML manual with Sphinx: downloaded when cached, a long build (or a failing one, as
+        # with 3.14.11) when not. The manual is online: https://docs.python.org
+        (builtins.removeAttrs python3 [ "doc" ])
         # Rust
         rustc
         cargo
