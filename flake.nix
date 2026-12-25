@@ -6,6 +6,13 @@
       url = "github:NixOS/nixpkgs/nixos-unstable";
     };
 
+    # TEMPORARY: unar from the last nixpkgs where its dependency gnustep-base still built
+    # (https://github.com/NixOS/nixpkgs/issues/607173). Drop it, and its overlay in
+    # modules/system/workarounds.nix, once the fix reaches nixos-unstable.
+    nixpkgs-unar = {
+      url = "github:NixOS/nixpkgs/f13cc2263db2091fb4650f8029eb334455cbde33";
+    };
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
