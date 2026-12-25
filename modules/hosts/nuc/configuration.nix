@@ -14,6 +14,8 @@ in
         nixos.server
 
         nixos.remote-unlock
+
+        nixos.tailscale
       ];
 
       networking = {
