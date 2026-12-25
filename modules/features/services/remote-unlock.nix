@@ -32,10 +32,12 @@
       '';
     in
     {
-      # Decrypted at activation, linked where the initrd's secrets are read from (below).
+      # Decrypted at activation into /run/secrets/<name>. Keep sops-nix's default location: the
+      # initrd's secrets are copied with `cp -a`, which would copy a custom `path` (a symlink into
+      # /run/secrets.d/<n>) as a dangling symlink instead of the key.
       sops.secrets = {
-        initrd-ssh-host-key.path = "/etc/secrets/initrd/ssh_host_ed25519_key";
-        initrd-tailscale-auth-key.path = "/etc/secrets/initrd/tailscale-auth-key";
+        initrd-ssh-host-key = { };
+        initrd-tailscale-auth-key = { };
       };
 
       boot.initrd = {
@@ -48,13 +50,21 @@
           ssh = {
             enable = true;
             port = 22; # the initrd has its own Tailscale name, so no clash with the system's host key
-            hostKeys = [ config.sops.secrets.initrd-ssh-host-key.path ];
+            # The host key is placed below instead: `hostKeys` keeps a key at the same path inside
+            # the initrd, and /run/secrets there would carry over into the system (systemd keeps
+            # /run across the switch), where it would stand in sops-nix's way.
+            ignoreEmptyHostKeys = true;
+            extraConfig = "HostKey /etc/ssh/ssh_host_ed25519_key";
             authorizedKeys = config.users.users.iaco.openssh.authorizedKeys.keys;
           };
         };
 
-        # Tailscale key, copied in like the SSH host key (stays out of the Nix store).
-        secrets."/etc/tailscale/auth-key" = config.sops.secrets.initrd-tailscale-auth-key.path;
+        # Copied in when the boot loader is installed (they stay out of the Nix store), from where
+        # sops-nix decrypted them to where the initrd uses them.
+        secrets = {
+          "/etc/ssh/ssh_host_ed25519_key" = config.sops.secrets.initrd-ssh-host-key.path;
+          "/etc/tailscale/auth-key" = config.sops.secrets.initrd-tailscale-auth-key.path;
+        };
 
         systemd = {
           network = {
@@ -67,6 +77,9 @@
 
           # Logging in asks for the passphrase straight away, and the session ends once it's typed.
           users.root.shell = "/bin/systemd-tty-ask-password-agent";
+
+          # sshd refuses a host key others can read (what `hostKeys` would do for us).
+          services.sshd.preStart = "/bin/chmod 0600 /etc/ssh/ssh_host_ed25519_key";
 
           storePaths = [ tailscale ];
           # TLS roots for Tailscale's control server (DNS comes from resolved, on with initrd networkd).
