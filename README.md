@@ -7,6 +7,7 @@
 |    `zbook`   |  HP ZBook Ultra G1A  | `workstation` |
 |  `vivobook`  | Asus Vivobook X515JA | `workstation` |
 |     `vm`     | QEMU Virtual Machine | `workstation` |
+|     `nuc`    | Intel NUC D54250WYKH |    `server`   |
 
 ## Installation
 
